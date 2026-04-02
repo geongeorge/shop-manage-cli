@@ -1,0 +1,17 @@
+{
+  "name": "shopify-manage",
+  "version": "0.1.0",
+  "description": "CLI to manage Shopify stores — blogs, pages, files, and more",
+  "type": "module",
+  "bin": {
+    "shopify-manage": "./bin/shopify-manage"
+  },
+  "scripts": {
+    "dev": "bun run src/index.ts",
+    "start": "bun run src/index.ts"
+  },
+  "dependencies": {
+    "@shopify/admin-api-client": "^1.1.2",
+    "commander": "^13.1.0"
+  }
+}
