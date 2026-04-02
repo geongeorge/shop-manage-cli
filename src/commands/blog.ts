@@ -14,7 +14,7 @@ export function registerBlogCommands(program: Command): void {
     .action(async (_opts, cmd) => {
       const globals = cmd.optsWithGlobals<GlobalOptions>();
       try {
-        const client = getRestClient(globals.store);
+        const client = await getRestClient(globals.store);
         const response = await client.get("blogs");
         const data = await response.json();
         output(data.blogs, globals.format);
@@ -29,7 +29,7 @@ export function registerBlogCommands(program: Command): void {
     .action(async (id: string, _opts, cmd) => {
       const globals = cmd.optsWithGlobals<GlobalOptions>();
       try {
-        const client = getRestClient(globals.store);
+        const client = await getRestClient(globals.store);
         const response = await client.get(`blogs/${id}`);
         const data = await response.json();
         output(data.blog, globals.format);
@@ -45,7 +45,7 @@ export function registerBlogCommands(program: Command): void {
     .action(async (opts: { title: string }, cmd) => {
       const globals = cmd.optsWithGlobals<GlobalOptions>();
       try {
-        const client = getRestClient(globals.store);
+        const client = await getRestClient(globals.store);
         const response = await client.post("blogs", {
           data: { blog: { title: opts.title } },
         });
@@ -63,7 +63,7 @@ export function registerBlogCommands(program: Command): void {
     .action(async (id: string, opts: { title?: string }, cmd) => {
       const globals = cmd.optsWithGlobals<GlobalOptions>();
       try {
-        const client = getRestClient(globals.store);
+        const client = await getRestClient(globals.store);
         const blogUpdate: Record<string, unknown> = { id: Number(id) };
         if (opts.title) blogUpdate.title = opts.title;
         const response = await client.put(`blogs/${id}`, {
@@ -82,7 +82,7 @@ export function registerBlogCommands(program: Command): void {
     .action(async (id: string, _opts, cmd) => {
       const globals = cmd.optsWithGlobals<GlobalOptions>();
       try {
-        const client = getRestClient(globals.store);
+        const client = await getRestClient(globals.store);
         await client.delete(`blogs/${id}`);
         output({ success: true, deleted: id }, globals.format);
       } catch (e: any) {

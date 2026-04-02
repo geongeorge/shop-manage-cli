@@ -16,7 +16,7 @@ export function registerArticleCommands(program: Command): void {
     .action(async (opts: { blog: string }, cmd) => {
       const globals = cmd.optsWithGlobals<GlobalOptions>();
       try {
-        const client = getRestClient(globals.store);
+        const client = await getRestClient(globals.store);
         const response = await client.get(`blogs/${opts.blog}/articles`);
         const data = await response.json();
         output(data.articles, globals.format);
@@ -32,7 +32,7 @@ export function registerArticleCommands(program: Command): void {
     .action(async (id: string, opts: { blog: string }, cmd) => {
       const globals = cmd.optsWithGlobals<GlobalOptions>();
       try {
-        const client = getRestClient(globals.store);
+        const client = await getRestClient(globals.store);
         const response = await client.get(`blogs/${opts.blog}/articles/${id}`);
         const data = await response.json();
         output(data.article, globals.format);
@@ -79,7 +79,7 @@ export function registerArticleCommands(program: Command): void {
           };
         }
 
-        const client = getRestClient(globals.store);
+        const client = await getRestClient(globals.store);
         const response = await client.post(`blogs/${opts.blog}/articles`, {
           data: { article: articleData },
         });
@@ -127,7 +127,7 @@ export function registerArticleCommands(program: Command): void {
           };
         }
 
-        const client = getRestClient(globals.store);
+        const client = await getRestClient(globals.store);
         const response = await client.put(`blogs/${opts.blog}/articles/${id}`, {
           data: { article: articleData },
         });
@@ -145,7 +145,7 @@ export function registerArticleCommands(program: Command): void {
     .action(async (id: string, opts: { blog: string }, cmd) => {
       const globals = cmd.optsWithGlobals<GlobalOptions>();
       try {
-        const client = getRestClient(globals.store);
+        const client = await getRestClient(globals.store);
         await client.delete(`blogs/${opts.blog}/articles/${id}`);
         output({ success: true, deleted: id }, globals.format);
       } catch (e: any) {
@@ -160,7 +160,7 @@ export function registerArticleCommands(program: Command): void {
     .action(async (opts: { blog?: string }, cmd) => {
       const globals = cmd.optsWithGlobals<GlobalOptions>();
       try {
-        const client = getRestClient(globals.store);
+        const client = await getRestClient(globals.store);
         const endpoint = opts.blog
           ? `blogs/${opts.blog}/articles/tags`
           : "articles/tags";

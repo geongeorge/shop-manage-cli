@@ -1,12 +1,15 @@
 import { createAdminRestApiClient, createAdminApiClient } from "@shopify/admin-api-client";
-import { getStore } from "./config.ts";
+import { getStoreWithValidToken } from "./config.ts";
 import { outputError } from "./output.ts";
 
-const API_VERSION = "2025-04";
+const API_VERSION = "2026-04";
 
-export function getRestClient(alias?: string) {
+export async function getRestClient(alias?: string) {
   try {
-    const store = getStore(alias);
+    const store = await getStoreWithValidToken(alias);
+    if (!store.accessToken) {
+      outputError(`Store "${store.alias}" has no access token. Run: shopify-manage store auth ${store.alias}`, "NO_TOKEN");
+    }
     return createAdminRestApiClient({
       storeDomain: store.storeDomain,
       apiVersion: API_VERSION,
@@ -17,9 +20,12 @@ export function getRestClient(alias?: string) {
   }
 }
 
-export function getGqlClient(alias?: string) {
+export async function getGqlClient(alias?: string) {
   try {
-    const store = getStore(alias);
+    const store = await getStoreWithValidToken(alias);
+    if (!store.accessToken) {
+      outputError(`Store "${store.alias}" has no access token. Run: shopify-manage store auth ${store.alias}`, "NO_TOKEN");
+    }
     return createAdminApiClient({
       storeDomain: store.storeDomain,
       apiVersion: API_VERSION,

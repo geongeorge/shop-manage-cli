@@ -15,7 +15,7 @@ export function registerPageCommands(program: Command): void {
     .action(async (_opts, cmd) => {
       const globals = cmd.optsWithGlobals<GlobalOptions>();
       try {
-        const client = getRestClient(globals.store);
+        const client = await getRestClient(globals.store);
         const response = await client.get("pages");
         const data = await response.json();
         output(data.pages, globals.format);
@@ -30,7 +30,7 @@ export function registerPageCommands(program: Command): void {
     .action(async (id: string, _opts, cmd) => {
       const globals = cmd.optsWithGlobals<GlobalOptions>();
       try {
-        const client = getRestClient(globals.store);
+        const client = await getRestClient(globals.store);
         const response = await client.get(`pages/${id}`);
         const data = await response.json();
         output(data.page, globals.format);
@@ -51,7 +51,7 @@ export function registerPageCommands(program: Command): void {
         const pageData: Record<string, unknown> = { title: opts.title };
         if (bodyHtml) pageData.body_html = bodyHtml;
 
-        const client = getRestClient(globals.store);
+        const client = await getRestClient(globals.store);
         const response = await client.post("pages", {
           data: { page: pageData },
         });
@@ -75,7 +75,7 @@ export function registerPageCommands(program: Command): void {
         if (opts.title) pageData.title = opts.title;
         if (bodyHtml) pageData.body_html = bodyHtml;
 
-        const client = getRestClient(globals.store);
+        const client = await getRestClient(globals.store);
         const response = await client.put(`pages/${id}`, {
           data: { page: pageData },
         });
@@ -92,7 +92,7 @@ export function registerPageCommands(program: Command): void {
     .action(async (id: string, _opts, cmd) => {
       const globals = cmd.optsWithGlobals<GlobalOptions>();
       try {
-        const client = getRestClient(globals.store);
+        const client = await getRestClient(globals.store);
         await client.delete(`pages/${id}`);
         output({ success: true, deleted: id }, globals.format);
       } catch (e: any) {

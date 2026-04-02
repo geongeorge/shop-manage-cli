@@ -114,7 +114,7 @@ export function registerFileCommands(program: Command): void {
         const fileSize = statSync(filePath).size.toString();
         const fileBuffer = readFileSync(filePath);
 
-        const client = getGqlClient(globals.store);
+        const client = await getGqlClient(globals.store);
 
         // Step 1: Create staged upload
         const stagedResult = await client.request(STAGED_UPLOADS_CREATE, {
@@ -193,7 +193,7 @@ export function registerFileCommands(program: Command): void {
     .action(async (opts: { limit: string }, cmd) => {
       const globals = cmd.optsWithGlobals<GlobalOptions>();
       try {
-        const client = getGqlClient(globals.store);
+        const client = await getGqlClient(globals.store);
         const result = await client.request(FILES_QUERY, {
           variables: { first: parseInt(opts.limit, 10) },
         });
